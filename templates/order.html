@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Замовлення - VeloShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Замовлення: {{ "електровелосипед" if bike_type == "electric" else "звичайний велосипед" }}</h2>
+    <form method="post">
+        <label>Колір
+            <input name="color" value="Чорний">
+        </label>
+        <label>Рама
+            <input name="frame" value="Алюміній">
+        </label>
+        <label>Розмір коліс
+            <input name="wheel_size" value="26">
+        </label>
+        <label>Гальма
+            <input name="brakes" value="Дискові гідравлічні">
+        </label>
+        <label>Кількість передач
+            <input type="number" name="gears" value="21" min="1">
+        </label>
+        {% if bike_type == "electric" %}
+            <label>Потужність двигуна
+                <input name="motor_power" value="250 Вт">
+            </label>
+            <label>Акумулятор
+                <input name="battery" value="36V 10Ah">
+            </label>
+            <label>Максимальна швидкість
+                <input name="max_speed" value="25 км/год">
+            </label>
+        {% endif %}
+        <button type="submit">Оформити замовлення</button>
+    </form>
+</section>
+{% endblock %}

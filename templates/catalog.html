@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Каталог - VeloShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Каталог велосипедів</h2>
+    <p>Оберіть тип велосипеда для замовлення.</p>
+    <a class="button" href="{{ url_for('shop.order', bike_type='regular') }}">Звичайний велосипед</a>
+    <a class="button" href="{{ url_for('shop.order', bike_type='electric') }}">Електровелосипед</a>
+</section>
+{% endblock %}

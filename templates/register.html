@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація - VeloShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Реєстрація</h2>
+    {% for error in errors %}
+        <p class="error">{{ error }}</p>
+    {% endfor %}
+    <form method="post">
+        <label>Ім'я
+            <input name="name" value="{{ form_data.get('name', '') }}" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" value="{{ form_data.get('email', '') }}" required>
+        </label>
+        <label>Телефон
+            <input name="phone" value="{{ form_data.get('phone', '') }}" required>
+        </label>
+        <label>Пароль
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Зареєструватися</button>
+    </form>
+</section>
+{% endblock %}

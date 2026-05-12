@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Мої замовлення - VeloShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Мої замовлення</h2>
+    {% if orders %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Тип</th>
+                    <th>Рама</th>
+                    <th>Колеса</th>
+                    <th>Колір</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.bike_type }}</td>
+                        <td>{{ order.frame }}</td>
+                        <td>{{ order.wheel_size }}</td>
+                        <td>{{ order.color }}</td>
+                        <td>{{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Замовлень ще немає.</p>
+    {% endif %}
+</section>
+{% endblock %}

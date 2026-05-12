@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Вхід - VeloShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Вхід</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post">
+        <label>Email
+            <input type="email" name="email" value="{{ form_data.get('email', '') }}" required>
+        </label>
+        <label>Пароль
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Увійти</button>
+    </form>
+</section>
+{% endblock %}
